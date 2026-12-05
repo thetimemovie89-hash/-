@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Quest</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, #39234e, transparent 45%),
+        radial-gradient(circle at bottom right, #29234f, transparent 45%),
+        #100e1c;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: #211d38;
+    border: 1px solid #ffffff20;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 20px 70px #0008;
+}
+
+.brand {
+    color: #ff8fc8;
+    text-align: center;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: #ff8fc8;
+}
+
+.description {
+    color: #aaa3c4;
+    text-align: center;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.name {
+    text-align: center;
+    color: #ffd4e9;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+button {
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    transition: .2s;
+}
+
+.primary {
+    width: 100%;
+    background: linear-gradient(100deg, #ff8fc8, #a78bfa);
+    color: #21142d;
+}
+
+.primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #aaa3c4;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.progress {
+    height: 7px;
+    background: #ffffff15;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff8fc8, #a78bfa);
+    transition: .3s;
+}
+
+.question {
+    font-size: 25px;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer {
+    width: 100%;
+    text-align: left;
+    color: white;
+    background: #ffffff0b;
+    border: 1px solid #393253;
+}
+
+.answer:hover:not(:disabled) {
+    background: #a78bfa20;
+    border-color: #a78bfa;
+}
+
+.answer:disabled {
+    cursor: default;
+    opacity: .9;
+}
+
+.correct {
+    border-color: #82e0bd !important;
+    background: #82e0bd20 !important;
+}
+
+.wrong {
+    border-color: #ff879d !important;
+    background: #ff879d20 !important;
+}
+
+.feedback {
+    color: #aaa3c4;
+    margin: 18px 0;
+    min-height: 20px;
+}
+
+.good {
+    color: #82e0bd;
+}
+
+.bad {
+    color: #ff879d;
+}
+
+.finish {
+    text-align: center;
+}
+
+.emoji {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.message {
+    background: #a78bfa15;
+    border: 1px solid #a78bfa40;
+    border-radius: 15px;
+    padding: 22px;
+    margin: 25px 0;
+    line-height: 1.8;
+    color: #eee7ff;
+}
+
+.footer {
+    text-align: center;
+    color: #756e8e;
+    margin-top: 25px;
+    font-size: 11px;
+}
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 14px;
+    animation: fall 4s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .question {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="brand">✦ BIRTHDAY QUEST ✦</div>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+
+<div id="start">
+
+    <h1>Твой день.<br><span>Твой квест.</span></h1>
+
+    <p class="description">
+        10 вопросов, немного азарта
+        и один особенный финал.
+        Сможешь пройти испытание?
+    </p>
+
+    <div class="name">
+        Главный герой:
+        <strong id="heroName">Амина</strong>
+    </div>
+
+    <button class="primary" onclick="startGame()">
+        Начать приключение →
+    </button>
+
+</div>
+
+
+<!-- ИГРА -->
+
+<div id="game" class="hidden">
+
+    <div class="progress-info">
+        <span id="step">ВОПРОС 1 / 10</span>
+        <span id="score">0 правильных</span>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar" id="bar"></div>
+    </div>
+
+    <div class="question" id="question"></div>
+
+    <div class="answers" id="answers"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <button
+        class="primary hidden"
+        id="next"
+        onclick="nextQuestion()">
+        Следующий вопрос →
+    </button>
+
+</div>
+
+
+<!-- ПРОИГРЫШ -->
+
+<div id="restart" class="hidden finish">
+
+    <div class="emoji">🌀</div>
+
+    <h1>Попробуем <span>ещё раз?</span></h1>
+
+    <p class="description">
+        Одна ошибка — и испытание начинается заново.
+        Но теперь тебя ждут другие вопросы!
+    </p>
+
+    <button class="primary" onclick="startGame()">
+        Начать заново ↻
+    </button>
+
+</div>
+
+
+<!-- ФИНАЛ -->
+
+<div id="finish" class="hidden finish">
+
+    <div class="emoji">🎉</div>
+
+    <h1>Миссия <span>выполнена!</span></h1>
+
+    <p class="description" id="finishText"></p>
+
+    <div class="message">
+
+        <strong id="finalName">Амина</strong>,
+
+        пусть впереди будет много поводов
+        улыбаться, ярких впечатлений,
+        смелых идей и счастливых моментов.
+
+        Пусть каждый новый год жизни
+        будет ещё интереснее предыдущего.
+
+        <br><br>
+
+        С днём рождения! 💗
+
+    </div>
+
+    <button class="primary" onclick="startGame()">
+        Пройти ещё раз ↻
+    </button>
+
+</div>
+
+<div class="footer">
+    MADE WITH LOVE ✦ FOR A SPECIAL DAY
+</div>
+
+</div>
+
+
+<script>
+
+// СЛУЧАЙНЫЕ ИМЕНА
+
+const names = [
+    "Амина",
+    "Малика",
+    "София",
+    "Аделя",
+    "Дана",
+    "Эмилия",
+    "Аружан",
+    "Мира"
+];
+
+
+// БАЗА ВОПРОСОВ
+
+const questionsBank = [
+
+{
+    q: "Какая планета известна своими кольцами?",
+    a: ["Марс", "Сатурн", "Венера", "Меркурий"],
+    c: 1
+},
+
+{
+    q: "Сколько будет 15 × 4?",
+    a: ["45", "50", "60", "65"],
+    c: 2
+},
+
+{
+    q: "Какой океан самый большой?",
+    a: ["Атлантический", "Индийский", "Тихий", "Северный Ледовитый"],
+    c: 2
+},
+
+{
+    q: "Как называется столица Японии?",
+    a: ["Сеул", "Пекин", "Токио", "Бангкок"],
+    c: 2
+},
+
+{
+    q: "Какой газ растения поглощают при фотосинтезе?",
+    a: ["Кислород", "Углекислый газ", "Азот", "Водород"],
+    c: 1
+},
+
+{
+    q: "Сколько градусов в сумме углов треугольника?",
+    a: ["90°", "180°", "270°", "360°"],
+    c: 1
+},
+
+{
+    q: "Какой инструмент обычно имеет 88 клавиш?",
+    a: ["Гитара", "Скрипка", "Фортепиано", "Флейта"],
+    c: 2
+},
+
+{
+    q: "Какой язык используют для интерактивности сайтов?",
+    a: ["JavaScript", "HTML", "SQL", "XML"],
+    c: 0
+},
+
+{
+    q: "Какая звезда ближе всего к Земле?",
+    a: ["Сириус", "Полярная", "Солнце", "Вега"],
+    c: 2
+},
+
+{
+    q: "Какое животное самое крупное?",
+    a: ["Слон", "Синий кит", "Жираф", "Медведь"],
+    c: 1
+},
+
+{
+    q: "Сколько минут в 2,5 часах?",
+    a: ["120", "135", "150", "180"],
+    c: 2
+},
+
+{
+    q: "Какой материк пересекают все меридианы?",
+    a: ["Африка", "Азия", "Антарктида", "Австралия"],
+    c: 2
+},
+
+{
+    q: "Как называется результат сложения?",
+    a: ["Разность", "Произведение", "Частное", "Сумма"],
+    c: 3
+},
+
+{
+    q: "Какой цвет получается при смешении синего и жёлтого?",
+    a: ["Фиолетовый", "Зелёный", "Оранжевый", "Розовый"],
+    c: 1
+},
+
+{
+    q: "Сколько сторон у шестиугольника?",
+    a: ["5", "6", "7", "8"],
+    c: 1
+},
+
+{
+    q: "Как называется превращение воды в пар?",
+    a: ["Замерзание", "Конденсация", "Испарение", "Плавление"],
+    c: 2
+}
+
+];
+
+
+// ПЕРЕМЕННЫЕ ИГРЫ
+
+let questions = [];
+let current = 0;
+let score = 0;
+let locked = false;
+let hero = "";
+
+
+// ПЕРЕМЕШИВАНИЕ
+
+function shuffle(array) {
+
+    let result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+
+        let j = Math.floor(Math.random() * (i + 1));
+
+        [result[i], result[j]] =
+        [result[j], result[i]];
+
+    }
+
+    return result;
+}
+
+
+// ПОКАЗ ЭКРАНОВ
+
+function showScreen(screen) {
+
+    ["start", "game", "restart", "finish"]
+    .forEach(id => {
+
+        document.getElementById(id)
+        .classList.toggle("hidden", id !== screen);
+
+    });
+
+}
+
+
+// НАЧАЛО ИГРЫ
+
+function startGame() {
+
+    hero = names[Math.floor(Math.random() * names.length)];
+
+    document.getElementById("heroName").textContent = hero;
+    document.getElementById("finalName").textContent = hero;
+
+    questions = shuffle(questionsBank).slice(0, 10);
+
+    current = 0;
+    score = 0;
+    locked = false;
+
+    document.getElementById("score").textContent =
+        "0 правильных";
+
+    showScreen("game");
+
+    renderQuestion();
+
+}
+
+
+// ОТОБРАЖЕНИЕ ВОПРОСА
+
+function renderQuestion() {
+
+    locked = false;
+
+    let item = questions[current];
+
+    document.getElementById("step").textContent =
+        `ВОПРОС ${current + 1} / 10`;
+
+    document.getElementById("bar").style.width =
+        `${current / 10 * 100}%`;
+
+    document.getElementById("question").textContent =
+        item.q;
+
+    document.getElementById("feedback").textContent =
+        "Выбери один вариант ответа";
+
+    document.getElementById("feedback").className =
+        "feedback";
+
+    document.getElementById("next").classList.add("hidden");
+
+    const answers = document.getElementById("answers");
+
+    answers.innerHTML = "";
+
+    item.a.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+
+        button.textContent =
+            `${String.fromCharCode(65 + index)}. ${answer}`;
+
+        button.onclick = () => checkAnswer(index, button);
+
+        answers.appendChild(button);
+
+    });
+
+}
+
+
+// ПРОВЕРКА ОТВЕТА
+
+function checkAnswer(choice, button) {
+
+    if (locked) return;
+
+    locked = true;
+
+    let item = questions[current];
+
+    const buttons = [
+        ...document.getElementById("answers").children
+    ];
+
+    buttons.forEach(b => b.disabled = true);
+
+    const feedback = document.getElementById("feedback");
+
+    if (choice === item.c) {
+
+        score++;
+
+        button.classList.add("correct");
+
+        feedback.textContent =
+            "Верно! Отличная работа ✦";
+
+        feedback.className = "feedback good";
+
+        document.getElementById("score").textContent =
+            `${score} правильных`;
+
+        document.getElementById("next").textContent =
+            current === 9
+            ? "Открыть финал →"
+            : "Следующий вопрос →";
+
+        document.getElementById("next")
+        .classList.remove("hidden");
+
+    } else {
+
+        button.classList.add("wrong");
+
+        buttons[item.c].classList.add("correct");
+
+        feedback.textContent =
+            "Неправильно! Начинаем новое прохождение...";
+
+        feedback.className = "feedback bad";
+
+        setTimeout(() => {
+
+            showScreen("restart");
+
+        }, 1200);
+
+    }
+
+}
+
+
+// СЛЕДУЮЩИЙ ВОПРОС
+
+function nextQuestion() {
+
+    current++;
+
+    if (current >= 10) {
+
+        document.getElementById("bar").style.width = "100%";
+
+        document.getElementById("finishText").textContent =
+            `${hero}, ты правильно ответила на все 10 вопросов!`;
+
+        showScreen("finish");
+
+        createConfetti();
+
+    } else {
+
+        renderQuestion();
+
+    }
+
+}
+
+
+// КОНФЕТТИ
+
+function createConfetti() {
+
+    const colors = [
+        "#ff8fc8",
+        "#a78bfa",
+        "#f8d98b",
+        "#82e0bd"
+    ];
+
+    for (let i = 0; i < 70; i++) {
+
+        const element = document.createElement("div");
+
+        element.className = "confetti";
+
+        element.style.left = Math.random() * 100 + "vw";
+
+        element.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        element.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(element);
+
+        setTimeout(() => element.remove(), 5500);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
