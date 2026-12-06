@@ -4,241 +4,168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171329">
-<title>Birthday Quest</title>
+<title>Birthday Quest — Amina</title>
 
 <style>
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    min-height: 100vh;
-    background:
-        radial-gradient(circle at 10% 10%, #493052, transparent 40%),
-        radial-gradient(circle at 90% 90%, #302958, transparent 40%),
-        #100e1c;
-    font-family: Arial, sans-serif;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 15% 15%, #493052, transparent 40%),
+    radial-gradient(circle at 85% 85%, #302958, transparent 40%),
+    #100e1c;
+  color: #fff;
+  font-family: Arial, sans-serif;
 }
 
 .container {
-    width: 100%;
-    max-width: 650px;
-    background: #211d38;
-    border: 1px solid #ffffff20;
-    border-radius: 25px;
-    padding: 35px;
-    box-shadow: 0 20px 70px #0008;
+  width: 100%;
+  max-width: 600px;
+  padding: 32px;
+  border-radius: 24px;
+  background: #211d38;
+  border: 1px solid #ffffff20;
+  box-shadow: 0 20px 70px #0008;
 }
 
 .brand {
-    text-align: center;
-    color: #ff8fc8;
-    letter-spacing: 4px;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 35px;
+  text-align: center;
+  color: #ff91c8;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
 }
 
 h1 {
-    text-align: center;
-    font-size: 43px;
-    margin-bottom: 15px;
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 15px;
 }
 
 h1 span {
-    color: #ff8fc8;
+  color: #ff91c8;
 }
 
 .description {
-    color: #aaa3c4;
-    text-align: center;
-    line-height: 1.7;
-    margin-bottom: 25px;
+  color: #b9b2cc;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 25px;
 }
 
 .name {
-    text-align: center;
-    color: #ffd4e9;
-    font-size: 18px;
-    margin-bottom: 25px;
+  text-align: center;
+  color: #ffd4e9;
+  font-size: 20px;
+  margin-bottom: 25px;
 }
 
 button {
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: bold;
-    border-radius: 13px;
-    padding: 16px;
-    transition: .2s;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 13px;
+  padding: 16px;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
 }
 
 .primary {
-    width: 100%;
-    border: none;
-    color: #21142d;
-    background: linear-gradient(100deg, #ff8fc8, #a78bfa);
-}
-
-.primary:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.1);
-}
-
-.hidden {
-    display: none !important;
-}
-
-.progress-info {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: #aaa3c4;
-    margin-bottom: 12px;
-}
-
-.progress {
-    height: 7px;
-    background: #ffffff15;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 30px;
-}
-
-.progress-bar {
-    height: 100%;
-    width: 0;
-    background: linear-gradient(90deg, #ff8fc8, #a78bfa);
-    transition: .3s;
-}
-
-.category {
-    color: #ff8fc8;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-}
-
-.question {
-    font-size: 26px;
-    line-height: 1.4;
-    margin-bottom: 25px;
+  width: 100%;
+  color: #24172d;
+  background: linear-gradient(135deg, #ffb2d9, #e98fc9);
 }
 
 .answers {
-    display: grid;
-    gap: 12px;
+  display: grid;
+  gap: 12px;
+  margin-top: 25px;
 }
 
 .answer {
-    width: 100%;
-    text-align: left;
-    color: white;
-    background: #ffffff0b;
-    border: 1px solid #393253;
+  width: 100%;
+  text-align: left;
+  color: white;
+  background: #332d50;
+  border: 1px solid #ffffff18;
 }
 
-.answer:hover:not(:disabled) {
-    background: #a78bfa20;
-    border-color: #a78bfa;
+.answer:hover {
+  background: #494064;
+  border-color: #ff91c8;
 }
 
-.answer:disabled {
-    cursor: default;
-    opacity: .9;
+.progress {
+  height: 7px;
+  background: #39334f;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
 }
 
-.correct {
-    border-color: #82e0bd !important;
-    background: #82e0bd20 !important;
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: #ff91c8;
+  transition: .3s;
 }
 
-.wrong {
-    border-color: #ff879d !important;
-    background: #ff879d20 !important;
+.counter {
+  color: #aaa2c1;
+  font-size: 13px;
+  text-align: center;
 }
 
-.feedback {
-    color: #aaa3c4;
-    margin: 18px 0;
-    min-height: 20px;
-    line-height: 1.5;
-}
-
-.good {
-    color: #82e0bd;
-}
-
-.bad {
-    color: #ff879d;
-}
-
-.hidden {
-    display: none;
-}
-
-.finish {
-    text-align: center;
-}
-
-.emoji {
-    font-size: 65px;
-    margin-bottom: 20px;
+.question {
+  font-size: 25px;
+  line-height: 1.4;
+  text-align: center;
+  margin: 25px 0;
 }
 
 .message {
-    background: #a78bfa15;
-    border: 1px solid #a78bfa40;
-    border-radius: 15px;
-    padding: 22px;
-    margin: 25px 0;
-    line-height: 1.8;
-    color: #eee7ff;
+  text-align: center;
+  line-height: 1.6;
+  color: #ffb1d9;
+  margin: 20px 0;
+}
+
+.hidden {
+  display: none;
+}
+
+.heart {
+  text-align: center;
+  font-size: 55px;
+  margin: 20px 0;
+}
+
+.final-text {
+  text-align: center;
+  color: #d6cde5;
+  line-height: 1.8;
+  margin: 20px 0;
 }
 
 .footer {
-    text-align: center;
-    color: #756e8e;
-    margin-top: 25px;
-    font-size: 11px;
-}
-
-.confetti {
-    position: fixed;
-    top: -20px;
-    width: 9px;
-    height: 14px;
-    animation: fall 4s linear forwards;
-    pointer-events: none;
-}
-
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(720deg);
-        opacity: 0;
-    }
-}
-
-@media(max-width: 500px) {
-    .container {
-        padding: 25px 20px;
-    }
-
-    h1 {
-        font-size: 35px;
-    }
-
-    .question {
-        font-size: 22px;
-    }
+  text-align: center;
+  color: #716a89;
+  font-size: 11px;
+  margin-top: 25px;
 }
 </style>
 </head>
@@ -247,555 +174,265 @@ button {
 
 <div class="container">
 
-<div class="brand">✦ BIRTHDAY QUEST ✦</div>
+  <div class="brand">SPECIAL BIRTHDAY QUEST</div>
 
-<!-- ГЛАВНЫЙ ЭКРАН -->
-
-<div id="start">
-
-    <h1>Твой день.<br><span>Твой квест.</span></h1>
+  <section id="startScreen">
+    <h1>Привет, <span>Амина!</span></h1>
 
     <p class="description">
-        Насколько хорошо тебя знают?
-        Ответь на 10 вопросов о любимых
-        вещах и открой праздничный финал!
+      Добро пожаловать в небольшой квест.
+      Тебя ждут вопросы, интересные варианты
+      и небольшой сюрприз в конце.
     </p>
 
-    <div class="name">
-        Главный герой:
-        <strong id="heroName">Амина</strong>
-    </div>
+    <div class="name">Готова проверить себя? 💗</div>
 
     <button class="primary" onclick="startGame()">
-        Начать приключение →
+      Начать квест
     </button>
+  </section>
 
-</div>
-
-
-<!-- ИГРА -->
-
-<div id="game" class="hidden">
-
-    <div class="progress-info">
-        <span id="step">ВОПРОС 1 / 10</span>
-        <span id="score">0 правильных</span>
-    </div>
+  <section id="gameScreen" class="hidden">
+    <div class="counter" id="counter"></div>
 
     <div class="progress">
-        <div class="progress-bar" id="bar"></div>
+      <div class="progress-bar" id="progressBar"></div>
     </div>
-
-    <div class="category" id="category"></div>
 
     <div class="question" id="question"></div>
 
     <div class="answers" id="answers"></div>
 
-    <div class="feedback" id="feedback"></div>
+    <p class="message" id="message"></p>
+  </section>
 
-    <button class="primary hidden" id="next"
-        onclick="nextQuestion()">
-        Следующий вопрос →
-    </button>
-
-</div>
-
-
-<!-- ПЕРЕЗАПУСК -->
-
-<div id="restart" class="hidden finish">
-
-    <div class="emoji">🌀</div>
-
-    <h1>Попробуем <span>ещё раз?</span></h1>
+  <section id="failScreen" class="hidden">
+    <div class="heart">💔</div>
+    <h1>Не получилось!</h1>
 
     <p class="description">
-        Одна ошибка — новое прохождение!
-        Тебя ждут другие вопросы и новые варианты.
+      Один неправильный ответ — и придётся
+      начать сначала. Попробуй ещё раз!
     </p>
 
     <button class="primary" onclick="startGame()">
-        Начать заново ↻
+      Попробовать снова
     </button>
+  </section>
 
-</div>
+  <section id="finalScreen" class="hidden">
+    <div class="heart">🎉💗🎂</div>
 
+    <h1>Амина, <span>поздравляем!</span></h1>
 
-<!-- ФИНАЛ -->
+    <p class="final-text">
+      Ты успешно прошла этот квест!
+      Но самое главное — впереди.
 
-<div id="finish" class="hidden finish">
+      <br><br>
+      Желаем тебе море счастья, исполнения
+      желаний, ярких моментов и людей,
+      которые всегда будут рядом.
 
-    <div class="emoji">🎉</div>
-
-    <h1>Миссия <span>выполнена!</span></h1>
-
-    <p class="description" id="finishText"></p>
-
-    <div class="message">
-
-        <strong id="finalName">Амина</strong>,
-
-        пусть впереди будет много поводов
-        улыбаться, ярких впечатлений,
-        смелых идей и счастливых моментов.
-
-        Пусть каждый новый год жизни
-        будет ещё интереснее предыдущего.
-
-        <br><br>
-
-        С днём рождения! 💗
-
-    </div>
+      <br><br>
+      Пусть каждый день приносит что-то
+      хорошее. С днём рождения! 💗
+    </p>
 
     <button class="primary" onclick="startGame()">
-        Пройти ещё раз ↻
+      Пройти ещё раз
     </button>
+  </section>
+
+  <div class="footer">MADE WITH LOVE</div>
 
 </div>
-
-<div class="footer">
-    MADE WITH LOVE ✦ FOR A SPECIAL DAY
-</div>
-
-</div>
-
 
 <script>
 
-// ==================================
-// ИМЕНА
-// ==================================
+// ВОПРОСЫ И ПРАВИЛЬНЫЕ ОТВЕТЫ
 
-const names = [
-    "Амина",
-    "Малика",
-    "София",
-    "Аделя",
-    "Дана",
-    "Эмилия",
-    "Аружан",
-    "Мира"
+const questionBank = [
+  {
+    q: "Какой твой любимый шоколад?",
+    a: ["Milka", "Kinder", "Snickers", "KitKat"],
+    correct: "Kinder"
+  },
+  {
+    q: "Какой твой любимый напиток?",
+    a: ["Coca-Cola", "Sprite", "Fanta", "Pepsi"],
+    correct: "Coca-Cola"
+  },
+  {
+    q: "Какой твой любимый цвет?",
+    a: ["Розовый", "Чёрный", "Белый", "Фиолетовый"],
+    correct: "Фиолетовый"
+  },
+  {
+    q: "Какое твоё любимое время года?",
+    a: ["Лето", "Весна", "Осень", "Зима"],
+    correct: "Лето"
+  },
+  {
+    q: "Какое твоё любимое животное?",
+    a: ["Кошка", "Собака", "Кролик", "Лиса"],
+    correct: "Кошка"
+  },
+  {
+    q: "Какая твоя любимая еда?",
+    a: ["Пицца", "Суши", "Бургеры", "Паста"],
+    correct: "Суши"
+  },
+  {
+    q: "Какой твой любимый десерт?",
+    a: ["Чизкейк", "Тирамису", "Мороженое", "Торт"],
+    correct: "Чизкейк"
+  },
+  {
+    q: "Какой твой любимый цветок?",
+    a: ["Роза", "Пион", "Тюльпан", "Гортензия"],
+    correct: "Пион"
+  },
+  {
+    q: "Какой твой любимый фрукт?",
+    a: ["Клубника", "Манго", "Арбуз", "Виноград"],
+    correct: "Клубника"
+  },
+  {
+    q: "Какой твой любимый жанр фильмов?",
+    a: ["Комедия", "Ужасы", "Романтика", "Детектив"],
+    correct: "Романтика"
+  },
+  {
+    q: "Какая твоя любимая социальная сеть?",
+    a: ["TikTok", "Instagram", "Pinterest", "Telegram"],
+    correct: "Pinterest"
+  },
+  {
+    q: "Какой отдых тебе больше нравится?",
+    a: ["Море", "Горы", "Дома", "Путешествия"],
+    correct: "Путешествия"
+  },
+  {
+    q: "Какое твоё любимое время суток?",
+    a: ["Утро", "День", "Вечер", "Ночь"],
+    correct: "Ночь"
+  },
+  {
+    q: "Какая погода тебе нравится больше всего?",
+    a: ["Солнечная", "Дождливая", "Снежная", "Облачная"],
+    correct: "Дождливая"
+  },
+  {
+    q: "Что ты выберешь?",
+    a: ["Кофе", "Чай", "Матча", "Какао"],
+    correct: "Матча"
+  },
+  {
+    q: "Какой твой любимый фастфуд?",
+    a: ["McDonald's", "KFC", "Burger King", "Dodo"],
+    correct: "KFC"
+  },
+  {
+    q: "Какие украшения тебе нравятся?",
+    a: ["Золото", "Серебро", "Бижутерия", "Никакие"],
+    correct: "Золото"
+  },
+  {
+    q: "Какой твой любимый стиль одежды?",
+    a: ["Casual", "Old Money", "Sport", "Streetwear"],
+    correct: "Old Money"
+  },
+  {
+    q: "Куда ты мечтаешь отправиться?",
+    a: ["Париж", "Сеул", "Дубай", "Мальдивы"],
+    correct: "Сеул"
+  },
+  {
+    q: "Какой твой любимый праздник?",
+    a: ["Новый год", "День рождения", "8 марта", "Хэллоуин"],
+    correct: "Новый год"
+  }
 ];
 
+let currentQuestions = [];
+let currentIndex = 0;
 
-// ==================================
-// БАЗА ВОПРОСОВ
-// ==================================
-
-const questionsBank = [
-
-{
-    category: "Сладости",
-    q: "Какой любимый шоколад?",
-    a: ["Milka", "Kinder", "Snickers", "KitKat"]
-},
-
-{
-    category: "Напитки",
-    q: "Какой любимый напиток?",
-    a: ["Coca-Cola", "Sprite", "Fanta", "Pepsi"]
-},
-
-{
-    category: "Цвета",
-    q: "Какой любимый цвет?",
-    a: ["Розовый", "Чёрный", "Белый", "Фиолетовый"]
-},
-
-{
-    category: "Времена года",
-    q: "Какое любимое время года?",
-    a: ["Лето", "Весна", "Осень", "Зима"]
-},
-
-{
-    category: "Животные",
-    q: "Какое любимое животное?",
-    a: ["Кошка", "Собака", "Кролик", "Лиса"]
-},
-
-{
-    category: "Еда",
-    q: "Какая любимая еда?",
-    a: ["Пицца", "Суши", "Бургеры", "Паста"]
-},
-
-{
-    category: "Десерты",
-    q: "Какой любимый десерт?",
-    a: ["Чизкейк", "Тирамису", "Мороженое", "Торт"]
-},
-
-{
-    category: "Цветы",
-    q: "Какие любимые цветы?",
-    a: ["Розы", "Пионы", "Тюльпаны", "Гортензии"]
-},
-
-{
-    category: "Фрукты",
-    q: "Какой любимый фрукт?",
-    a: ["Клубника", "Манго", "Арбуз", "Виноград"]
-},
-
-{
-    category: "Кино",
-    q: "Какой любимый жанр фильмов?",
-    a: ["Комедия", "Ужасы", "Романтика", "Детектив"]
-},
-
-{
-    category: "Социальные сети",
-    q: "Какая любимая социальная сеть?",
-    a: ["TikTok", "Instagram", "Pinterest", "Telegram"]
-},
-
-{
-    category: "Отдых",
-    q: "Какой идеальный отдых?",
-    a: ["Море", "Горы", "Дома", "Путешествие"]
-},
-
-{
-    category: "Время",
-    q: "Какое любимое время суток?",
-    a: ["Утро", "День", "Вечер", "Ночь"]
-},
-
-{
-    category: "Погода",
-    q: "Какая любимая погода?",
-    a: ["Солнечно", "Дождь", "Снег", "Облачно"]
-},
-
-{
-    category: "Напитки",
-    q: "Что выберешь?",
-    a: ["Кофе", "Чай", "Матча", "Какао"]
-},
-
-{
-    category: "Фастфуд",
-    q: "Какой любимый фастфуд?",
-    a: ["McDonald's", "KFC", "Burger King", "Dodo"]
-},
-
-{
-    category: "Украшения",
-    q: "Что больше нравится?",
-    a: ["Золото", "Серебро", "Бижутерия", "Без украшений"]
-},
-
-{
-    category: "Стиль",
-    q: "Какой любимый стиль одежды?",
-    a: ["Casual", "Old Money", "Sport", "Streetwear"]
-},
-
-{
-    category: "Путешествия",
-    q: "Куда больше всего хочется поехать?",
-    a: ["Париж", "Сеул", "Дубай", "Мальдивы"]
-},
-
-{
-    category: "Праздники",
-    q: "Какой любимый праздник?",
-    a: ["Новый год", "День рождения", "8 марта", "Хэллоуин"]
-}
-
-];
-
-
-// ==================================
-// ПЕРЕМЕННЫЕ
-// ==================================
-
-let questions = [];
-let current = 0;
-let score = 0;
-let locked = false;
-let hero = "";
-
-
-// ==================================
-// ПЕРЕМЕШИВАНИЕ
-// ==================================
-
+// Перемешивание массива
 function shuffle(array) {
-
-    let result = [...array];
-
-    for (let i = result.length - 1; i > 0; i--) {
-
-        let j = Math.floor(Math.random() * (i + 1));
-
-        [result[i], result[j]] =
-        [result[j], result[i]];
-
-    }
-
-    return result;
+  return [...array].sort(() => Math.random() - 0.5);
 }
 
+// Переключение экранов
+function showScreen(id) {
+  document.querySelectorAll("section").forEach(section => {
+    section.classList.add("hidden");
+  });
 
-// ==================================
-// ПОКАЗ ЭКРАНОВ
-// ==================================
-
-function showScreen(screen) {
-
-    ["start", "game", "restart", "finish"]
-    .forEach(id => {
-
-        document.getElementById(id)
-        .classList.toggle("hidden", id !== screen);
-
-    });
-
+  document.getElementById(id).classList.remove("hidden");
 }
 
-
-// ==================================
-// НАЧАЛО ИГРЫ
-// ==================================
-
+// Начало игры
 function startGame() {
+  currentQuestions = shuffle(questionBank).slice(0, 10);
+  currentIndex = 0;
 
-    hero = names[Math.floor(Math.random() * names.length)];
-
-    document.getElementById("heroName").textContent = hero;
-
-    document.getElementById("finalName").textContent = hero;
-
-    // Берём 10 случайных вопросов
-
-    questions = shuffle(questionsBank).slice(0, 10);
-
-    // Для демонстрации задаём случайный
-    // правильный ответ каждому вопросу
-
-    questions = questions.map(question => {
-
-        return {
-            ...question,
-            correct: Math.floor(Math.random() * 4)
-        };
-
-    });
-
-    current = 0;
-    score = 0;
-    locked = false;
-
-    document.getElementById("score").textContent =
-        "0 правильных";
-
-    showScreen("game");
-
-    renderQuestion();
-
+  showScreen("gameScreen");
+  showQuestion();
 }
 
+// Показ вопроса
+function showQuestion() {
+  const item = currentQuestions[currentIndex];
 
-// ==================================
-// ОТОБРАЖЕНИЕ ВОПРОСА
-// ==================================
+  document.getElementById("counter").textContent =
+    `Вопрос ${currentIndex + 1} из 10`;
 
-function renderQuestion() {
+  document.getElementById("progressBar").style.width =
+    `${currentIndex * 10}%`;
 
-    locked = false;
+  document.getElementById("question").textContent = item.q;
 
-    let item = questions[current];
+  document.getElementById("message").textContent = "";
 
-    document.getElementById("step").textContent =
-        `ВОПРОС ${current + 1} / 10`;
+  const answersBox = document.getElementById("answers");
+  answersBox.innerHTML = "";
 
-    document.getElementById("bar").style.width =
-        `${current / 10 * 100}%`;
+  const shuffledAnswers = shuffle(item.a);
 
-    document.getElementById("category").textContent =
-        item.category;
+  shuffledAnswers.forEach(answer => {
+    const button = document.createElement("button");
 
-    document.getElementById("question").textContent =
-        item.q;
+    button.className = "answer";
+    button.textContent = answer;
 
-    document.getElementById("feedback").textContent =
-        "Выбери один вариант ответа";
+    button.onclick = () => checkAnswer(answer);
 
-    document.getElementById("feedback").className =
-        "feedback";
-
-    document.getElementById("next").classList.add("hidden");
-
-    const answers = document.getElementById("answers");
-
-    answers.innerHTML = "";
-
-    // Перемешиваем варианты ответов
-
-    let shuffledAnswers = shuffle(
-        item.a.map((answer, index) => ({
-            text: answer,
-            originalIndex: index
-        }))
-    );
-
-    // Сохраняем новый правильный индекс
-
-    item.correctAnswer = shuffledAnswers.findIndex(
-        answer => answer.originalIndex === item.correct
-    );
-
-    shuffledAnswers.forEach((answer, index) => {
-
-        const button = document.createElement("button");
-
-        button.className = "answer";
-
-        button.textContent =
-            `${String.fromCharCode(65 + index)}. ${answer.text}`;
-
-        button.onclick = () => checkAnswer(index, button);
-
-        answers.appendChild(button);
-
-    });
-
+    answersBox.appendChild(button);
+  });
 }
 
+// Проверка ответа
+function checkAnswer(answer) {
+  const correctAnswer = currentQuestions[currentIndex].correct;
 
-// ==================================
-// ПРОВЕРКА ОТВЕТА
-// ==================================
+  if (answer !== correctAnswer) {
+    showScreen("failScreen");
+    return;
+  }
 
-function checkAnswer(choice, button) {
+  currentIndex++;
 
-    if (locked) return;
-
-    locked = true;
-
-    let item = questions[current];
-
-    const buttons = [
-        ...document.getElementById("answers").children
-    ];
-
-    buttons.forEach(b => b.disabled = true);
-
-    const feedback = document.getElementById("feedback");
-
-    if (choice === item.correctAnswer) {
-
-        score++;
-
-        button.classList.add("correct");
-
-        feedback.textContent =
-            "Правильно! Отличная работа ✦";
-
-        feedback.className = "feedback good";
-
-        document.getElementById("score").textContent =
-            `${score} правильных`;
-
-        document.getElementById("next").textContent =
-            current === 9
-            ? "Открыть финал →"
-            : "Следующий вопрос →";
-
-        document.getElementById("next")
-        .classList.remove("hidden");
-
-    } else {
-
-        button.classList.add("wrong");
-
-        buttons[item.correctAnswer].classList.add("correct");
-
-        feedback.textContent =
-            "Неправильно! Начинаем новое прохождение...";
-
-        feedback.className = "feedback bad";
-
-        setTimeout(() => {
-
-            showScreen("restart");
-
-        }, 1200);
-
-    }
-
-}
-
-
-// ==================================
-// СЛЕДУЮЩИЙ ВОПРОС
-// ==================================
-
-function nextQuestion() {
-
-    current++;
-
-    if (current >= 10) {
-
-        document.getElementById("bar").style.width = "100%";
-
-        document.getElementById("finishText").textContent =
-            `${hero}, ты прошла все 10 вопросов!`;
-
-        showScreen("finish");
-
-        createConfetti();
-
-    } else {
-
-        renderQuestion();
-
-    }
-
-}
-
-
-// ==================================
-// КОНФЕТТИ
-// ==================================
-
-function createConfetti() {
-
-    const colors = [
-        "#ff8fc8",
-        "#a78bfa",
-        "#f8d98b",
-        "#82e0bd"
-    ];
-
-    for (let i = 0; i < 70; i++) {
-
-        const element = document.createElement("div");
-
-        element.className = "confetti";
-
-        element.style.left =
-            Math.random() * 100 + "vw";
-
-        element.style.background =
-            colors[Math.floor(Math.random() * colors.length)];
-
-        element.style.animationDuration =
-            (2 + Math.random() * 3) + "s";
-
-        document.body.appendChild(element);
-
-        setTimeout(() => element.remove(), 5500);
-
-    }
-
+  if (currentIndex >= 10) {
+    document.getElementById("progressBar").style.width = "100%";
+    showScreen("finalScreen");
+  } else {
+    showQuestion();
+  }
 }
 
 </script>
 
 </body>
 </html>
+
