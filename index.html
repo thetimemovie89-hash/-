@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Birthday Quest — Amina</title>
+<title>Для Амины 💗</title>
 
 <style>
 * {
@@ -13,33 +13,63 @@
   padding: 0;
 }
 
+:root {
+  --pink: #f4a8ca;
+  --light: #ffe0ed;
+  --purple: #30243d;
+  --bg: #100e19;
+}
+
 body {
   min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(ellipse at 15% 15%, #55364f 0%, transparent 40%),
+    radial-gradient(ellipse at 85% 85%, #322b51 0%, transparent 45%),
+    var(--bg);
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 20px;
-  background:
-    radial-gradient(circle at 15% 15%, #493052, transparent 40%),
-    radial-gradient(circle at 85% 85%, #302958, transparent 40%),
-    #100e1c;
-  color: #fff;
-  font-family: Arial, sans-serif;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  color: #fff1d8;
+  animation: twinkle 2s infinite alternate;
+  opacity: .3;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
 }
 
 .container {
+  position: relative;
+  z-index: 2;
   width: 100%;
-  max-width: 600px;
+  max-width: 620px;
   padding: 32px;
-  border-radius: 24px;
-  background: #211d38;
   border: 1px solid #ffffff20;
-  box-shadow: 0 20px 70px #0008;
+  border-radius: 25px;
+  background: rgba(34, 28, 51, .94);
+  box-shadow: 0 20px 80px #0008;
+  text-align: center;
 }
 
 .brand {
-  text-align: center;
-  color: #ff91c8;
+  color: var(--pink);
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 4px;
@@ -47,36 +77,28 @@ body {
 }
 
 h1 {
-  text-align: center;
-  font-size: 38px;
-  margin-bottom: 15px;
+  font-size: clamp(30px, 7vw, 43px);
+  line-height: 1.2;
+  margin-bottom: 18px;
 }
 
 h1 span {
-  color: #ff91c8;
+  color: var(--pink);
 }
 
 .description {
-  color: #b9b2cc;
-  text-align: center;
-  line-height: 1.6;
-  margin-bottom: 25px;
-}
-
-.name {
-  text-align: center;
-  color: #ffd4e9;
-  font-size: 20px;
+  color: #c4bbd1;
+  line-height: 1.8;
   margin-bottom: 25px;
 }
 
 button {
   cursor: pointer;
-  font-size: 15px;
-  font-weight: bold;
   border: none;
   border-radius: 13px;
-  padding: 16px;
+  padding: 16px 20px;
+  font-size: 15px;
+  font-weight: bold;
   transition: .2s;
 }
 
@@ -86,111 +108,294 @@ button:hover {
 
 .primary {
   width: 100%;
-  color: #24172d;
-  background: linear-gradient(135deg, #ffb2d9, #e98fc9);
+  color: #281b31;
+  background: linear-gradient(135deg, #ffd0e4, #e99bc6);
 }
 
-.answers {
-  display: grid;
-  gap: 12px;
-  margin-top: 25px;
+.hidden {
+  display: none !important;
 }
 
-.answer {
-  width: 100%;
-  text-align: left;
-  color: white;
-  background: #332d50;
-  border: 1px solid #ffffff18;
-}
-
-.answer:hover {
-  background: #494064;
-  border-color: #ff91c8;
+.counter {
+  color: #c7b9d4;
+  font-size: 13px;
 }
 
 .progress {
   height: 7px;
-  background: #39334f;
-  border-radius: 10px;
+  background: #453a56;
+  border-radius: 20px;
   overflow: hidden;
-  margin: 20px 0;
+  margin: 18px 0 28px;
 }
 
 .progress-bar {
   height: 100%;
   width: 0;
-  background: #ff91c8;
+  background: var(--pink);
   transition: .3s;
 }
 
-.counter {
-  color: #aaa2c1;
-  font-size: 13px;
-  text-align: center;
-}
-
 .question {
-  font-size: 25px;
+  font-size: 24px;
   line-height: 1.4;
-  text-align: center;
-  margin: 25px 0;
+  margin: 20px 0 25px;
 }
 
-.message {
-  text-align: center;
+.answers {
+  display: grid;
+  gap: 12px;
+}
+
+.answer {
+  width: 100%;
+  color: white;
+  background: #39304e;
+  border: 1px solid #ffffff20;
+  text-align: left;
+}
+
+.answer:hover {
+  background: #594361;
+  border-color: var(--pink);
+}
+
+.small-note {
+  color: #b6a9c6;
+  font-size: 13px;
+  margin-top: 20px;
   line-height: 1.6;
-  color: #ffb1d9;
-  margin: 20px 0;
 }
 
-.hidden {
+.big-emoji {
+  font-size: 65px;
+  margin: 15px 0 25px;
+}
+
+.stage-text {
+  color: #d5cadd;
+  line-height: 1.8;
+  margin: 15px 0 25px;
+}
+
+/* ТОРТ */
+
+.cake-area {
+  padding: 20px 0 10px;
+  margin: 15px auto;
+}
+
+.cake {
+  position: relative;
+  width: 240px;
+  height: 190px;
+  margin: 0 auto;
+}
+
+.cake-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 220px;
+  height: 75px;
+  background: linear-gradient(135deg, #d982ad, #a95783);
+  border-radius: 12px 12px 22px 22px;
+  box-shadow: inset 0 -10px #8f456e;
+}
+
+.cake-middle {
+  position: absolute;
+  bottom: 65px;
+  left: 25px;
+  width: 190px;
+  height: 65px;
+  background: linear-gradient(135deg, #ffe0eb, #f1a9c8);
+  border-radius: 12px 12px 8px 8px;
+}
+
+.cake-top {
+  position: absolute;
+  bottom: 120px;
+  left: 40px;
+  width: 160px;
+  height: 25px;
+  background: #ffeaf2;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.candle {
+  position: absolute;
+  bottom: 140px;
+  width: 12px;
+  height: 40px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff 0 5px,
+    #f2a4c8 5px 10px
+  );
+  border-radius: 4px;
+  z-index: 3;
+}
+
+.candle:nth-child(4) { left: 55px; }
+.candle:nth-child(5) { left: 85px; }
+.candle:nth-child(6) { left: 115px; }
+.candle:nth-child(7) { left: 145px; }
+.candle:nth-child(8) { left: 175px; }
+
+.flame {
+  position: absolute;
+  width: 14px;
+  height: 21px;
+  left: -1px;
+  top: -22px;
+  background: radial-gradient(ellipse, #fff8b2 10%, #ffb33d 55%, #ff743e 100%);
+  border-radius: 50% 50% 50% 50%;
+  transform: rotate(45deg);
+  cursor: pointer;
+  animation: flame 0.7s infinite alternate;
+  box-shadow: 0 0 15px #ffb347;
+}
+
+@keyframes flame {
+  from { transform: rotate(40deg) scale(.9); }
+  to { transform: rotate(50deg) scale(1.1); }
+}
+
+.flame.off {
   display: none;
 }
 
-.heart {
-  text-align: center;
-  font-size: 55px;
-  margin: 20px 0;
+.candle-count {
+  color: var(--pink);
+  margin-top: 15px;
+  font-size: 14px;
 }
 
-.final-text {
-  text-align: center;
-  color: #d6cde5;
+/* КОНВЕРТ */
+
+.envelope-wrap {
+  perspective: 900px;
+  width: 260px;
+  height: 180px;
+  margin: 30px auto;
+  cursor: pointer;
+}
+
+.envelope {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: #e7a8c7;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px #0005;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f5c4d9;
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  transform-origin: top;
+  transition: transform .7s;
+  z-index: 3;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.envelope::after {
+  content: "💌";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 45px;
+}
+
+.letter {
+  display: none;
+  background: #fff1f6;
+  color: #493248;
+  border-radius: 15px;
+  padding: 25px;
   line-height: 1.8;
+  text-align: center;
+  margin-top: 20px;
+  animation: appear .7s ease;
+}
+
+.letter.show {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* КОНФЕТТИ */
+
+.confetti {
+  position: fixed;
+  top: -15px;
+  width: 9px;
+  height: 13px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall 3.5s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.wish {
+  font-size: 20px;
+  color: #ffd4e9;
   margin: 20px 0;
+  line-height: 1.6;
 }
 
 .footer {
-  text-align: center;
-  color: #716a89;
+  color: #786e8c;
   font-size: 11px;
-  margin-top: 25px;
+  letter-spacing: 2px;
+  margin-top: 28px;
 }
 </style>
 </head>
 
 <body>
 
+<div id="stars"></div>
+
 <div class="container">
 
-  <div class="brand">SPECIAL BIRTHDAY QUEST</div>
+  <div class="brand">A SPECIAL DAY · FOR YOU</div>
+
+  <!-- ПРИВЕТСТВИЕ -->
 
   <section id="startScreen">
+    <div class="big-emoji">🌸</div>
     <h1>Привет, <span>Амина!</span></h1>
-
     <p class="description">
-      Добро пожаловать в небольшой квест.
-      Тебя ждут вопросы, интересные варианты
-      и небольшой сюрприз в конце.
+      Сегодня для тебя подготовлен небольшой
+      сюрприз. Сначала тебе предстоит пройти
+      квест, а в конце тебя ждёт кое-что особенное.
     </p>
-
-    <div class="name">Готова проверить себя? 💗</div>
-
     <button class="primary" onclick="startGame()">
-      Начать квест
+      Начать приключение ✨
     </button>
   </section>
+
+  <!-- ИГРА -->
 
   <section id="gameScreen" class="hidden">
     <div class="counter" id="counter"></div>
@@ -200,57 +405,166 @@ button:hover {
     </div>
 
     <div class="question" id="question"></div>
-
     <div class="answers" id="answers"></div>
 
-    <p class="message" id="message"></p>
+    <p class="small-note">Выбирай внимательно 💗</p>
   </section>
+
+  <!-- ОШИБКА -->
 
   <section id="failScreen" class="hidden">
-    <div class="heart">💔</div>
-    <h1>Не получилось!</h1>
-
+    <div class="big-emoji">🥺</div>
+    <h1>Упс!</h1>
     <p class="description">
-      Один неправильный ответ — и придётся
-      начать сначала. Попробуй ещё раз!
+      Кажется, один ответ оказался неправильным.
+      Ничего страшного — попробуй ещё раз!
     </p>
-
     <button class="primary" onclick="startGame()">
-      Попробовать снова
+      Начать заново
     </button>
   </section>
 
-  <section id="finalScreen" class="hidden">
-    <div class="heart">🎉💗🎂</div>
+  <!-- ПОБЕДА -->
 
-    <h1>Амина, <span>поздравляем!</span></h1>
-
-    <p class="final-text">
-      Ты успешно прошла этот квест!
-      Но самое главное — впереди.
-
-      <br><br>
-      Желаем тебе море счастья, исполнения
-      желаний, ярких моментов и людей,
-      которые всегда будут рядом.
-
-      <br><br>
-      Пусть каждый день приносит что-то
-      хорошее. С днём рождения! 💗
+  <section id="winScreen" class="hidden">
+    <div class="big-emoji">🌟</div>
+    <h1>Ты справилась, <span>Амина!</span></h1>
+    <p class="description">
+      Все 10 вопросов позади!
+      Но это ещё не конец. Впереди самое интересное.
     </p>
-
-    <button class="primary" onclick="startGame()">
-      Пройти ещё раз
+    <button class="primary" onclick="showCandles()">
+      Забрать сюрприз 🎁
     </button>
   </section>
 
-  <div class="footer">MADE WITH LOVE</div>
+  <!-- СВЕЧИ -->
+
+  <section id="candleScreen" class="hidden">
+    <div class="big-emoji">🎂</div>
+    <h1>Время <span>желания!</span></h1>
+    <p class="description">
+      На торте горят пять свечей.
+      Нажми на каждое пламя, чтобы задуть свечи.
+    </p>
+
+    <div class="cake-area">
+      <div class="cake">
+        <div class="cake-bottom"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-top"></div>
+
+        <div class="candle"><div class="flame" onclick="blow(this)"></div></div>
+        <div class="candle"><div class="flame" onclick="blow(this)"></div></div>
+        <div class="candle"><div class="flame" onclick="blow(this)"></div></div>
+        <div class="candle"><div class="flame" onclick="blow(this)"></div></div>
+        <div class="candle"><div class="flame" onclick="blow(this)"></div></div>
+      </div>
+    </div>
+
+    <div class="candle-count" id="candleCount">
+      Осталось свечей: 5
+    </div>
+
+    <div id="wishButton" class="hidden" style="margin-top:25px">
+      <p class="wish">Все свечи погасли! ✨</p>
+      <p class="description">
+        Теперь закрой глаза и загадай самое заветное желание.
+      </p>
+      <button class="primary" onclick="showWish()">
+        Я загадала желание 💫
+      </button>
+    </div>
+  </section>
+
+  <!-- ЖЕЛАНИЕ -->
+
+  <section id="wishScreen" class="hidden">
+    <div class="big-emoji">🌙✨</div>
+    <h1>Пусть всё <span>сбудется!</span></h1>
+    <p class="description">
+      Пусть впереди будет много счастливых моментов,
+      приятных неожиданностей и исполнения желаний.
+    </p>
+    <button class="primary" onclick="showEnvelope()">
+      У меня есть для тебя письмо 💌
+    </button>
+  </section>
+
+  <!-- КОНВЕРТ -->
+
+  <section id="envelopeScreen" class="hidden">
+    <div class="big-emoji">💌</div>
+    <h1>Особенное <span>письмо</span></h1>
+    <p class="description">
+      Внутри спрятано поздравление.
+      Нажми на конверт, чтобы открыть его.
+    </p>
+
+    <div class="envelope-wrap" onclick="openLetter()">
+      <div class="envelope" id="envelope"></div>
+    </div>
+
+    <div class="letter" id="letter">
+      <h2 style="margin-bottom:15px">С днём рождения, Амина! 💗</h2>
+
+      Желаем тебе огромного счастья,
+      крепкой дружбы, искренних улыбок
+      и исполнения самых смелых мечтаний.
+
+      <br><br>
+
+      Пусть рядом всегда будут люди,
+      с которыми можно смеяться,
+      делиться секретами и создавать
+      самые лучшие воспоминания.
+
+      <br><br>
+
+      Оставайся такой же замечательной.
+      Пусть этот год станет одним из самых
+      ярких в твоей жизни!
+
+      <br><br>
+      С любовью, твои друзья 💗
+
+      <br><br>
+
+      <button class="primary" onclick="restartAll()">
+        Пройти квест ещё раз
+      </button>
+    </div>
+  </section>
+
+  <div class="footer">MADE WITH LOVE FOR AMINA</div>
 
 </div>
 
 <script>
 
-// ВОПРОСЫ И ПРАВИЛЬНЫЕ ОТВЕТЫ
+// ЗВЁЗДЫ НА ФОНЕ
+
+function createStars() {
+  const area = document.getElementById("stars");
+
+  for (let i = 0; i < 65; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.textContent = Math.random() > 0.5 ? "✦" : "·";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (8 + Math.random() * 15) + "px";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    area.appendChild(star);
+  }
+}
+
+createStars();
+
+
+// ВОПРОСЫ И ОТВЕТЫ
 
 const questionBank = [
   {
@@ -355,24 +669,38 @@ const questionBank = [
   }
 ];
 
-let currentQuestions = [];
-let currentIndex = 0;
 
-// Перемешивание массива
+// ПЕРЕМЕШИВАНИЕ
+
 function shuffle(array) {
-  return [...array].sort(() => Math.random() - 0.5);
+  const copy = [...array];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy;
 }
 
-// Переключение экранов
+
+// ЭКРАНЫ
+
 function showScreen(id) {
   document.querySelectorAll("section").forEach(section => {
     section.classList.add("hidden");
   });
 
   document.getElementById(id).classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// Начало игры
+
+// ИГРА
+
+let currentQuestions = [];
+let currentIndex = 0;
+
 function startGame() {
   currentQuestions = shuffle(questionBank).slice(0, 10);
   currentIndex = 0;
@@ -381,7 +709,6 @@ function startGame() {
   showQuestion();
 }
 
-// Показ вопроса
 function showQuestion() {
   const item = currentQuestions[currentIndex];
 
@@ -393,42 +720,134 @@ function showQuestion() {
 
   document.getElementById("question").textContent = item.q;
 
-  document.getElementById("message").textContent = "";
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
 
-  const answersBox = document.getElementById("answers");
-  answersBox.innerHTML = "";
-
-  const shuffledAnswers = shuffle(item.a);
-
-  shuffledAnswers.forEach(answer => {
+  shuffle(item.a).forEach(answer => {
     const button = document.createElement("button");
 
     button.className = "answer";
     button.textContent = answer;
-
     button.onclick = () => checkAnswer(answer);
 
-    answersBox.appendChild(button);
+    answers.appendChild(button);
   });
 }
 
-// Проверка ответа
 function checkAnswer(answer) {
-  const correctAnswer = currentQuestions[currentIndex].correct;
+  const correct = currentQuestions[currentIndex].correct;
 
-  if (answer !== correctAnswer) {
+  if (answer !== correct) {
     showScreen("failScreen");
     return;
   }
 
   currentIndex++;
 
-  if (currentIndex >= 10) {
+  if (currentIndex === 10) {
     document.getElementById("progressBar").style.width = "100%";
-    showScreen("finalScreen");
+    showScreen("winScreen");
+    confetti();
   } else {
     showQuestion();
   }
+}
+
+
+// ПРАЗДНИЧНЫЙ ФИНАЛ
+
+function showCandles() {
+  showScreen("candleScreen");
+
+  document.querySelectorAll(".flame").forEach(flame => {
+    flame.classList.remove("off");
+  });
+
+  document.getElementById("candleCount").textContent =
+    "Осталось свечей: 5";
+
+  document.getElementById("wishButton").classList.add("hidden");
+}
+
+let candlesLeft = 5;
+
+function blow(flame) {
+  if (flame.classList.contains("off")) return;
+
+  flame.classList.add("off");
+  candlesLeft--;
+
+  document.getElementById("candleCount").textContent =
+    `Осталось свечей: ${candlesLeft}`;
+
+  if (candlesLeft === 0) {
+    document.getElementById("wishButton").classList.remove("hidden");
+    confetti();
+  }
+}
+
+// Сброс счётчика при новом входе в этап свечей
+function resetCandles() {
+  candlesLeft = 5;
+}
+
+function showWish() {
+  showScreen("wishScreen");
+  confetti();
+}
+
+function showEnvelope() {
+  showScreen("envelopeScreen");
+}
+
+function openLetter() {
+  const envelope = document.getElementById("envelope");
+  const letter = document.getElementById("letter");
+
+  envelope.classList.add("open");
+  letter.classList.add("show");
+
+  confetti();
+}
+
+
+// КОНФЕТТИ
+
+function confetti() {
+  const symbols = ["✦", "✧", "♥", "●", "★"];
+
+  for (let i = 0; i < 65; i++) {
+    const piece = document.createElement("div");
+
+    piece.className = "confetti";
+    piece.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.color =
+      ["#ffc2df", "#fff1a8", "#d6baff", "#ffffff"][
+        Math.floor(Math.random() * 4)
+      ];
+
+    piece.style.animationDuration =
+      (2 + Math.random() * 3) + "s";
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 5500);
+  }
+}
+
+
+// ПОЛНЫЙ ПЕРЕЗАПУСК
+
+function restartAll() {
+  resetCandles();
+
+  document.getElementById("envelope").classList.remove("open");
+  document.getElementById("letter").classList.remove("show");
+
+  startGame();
 }
 
 </script>
